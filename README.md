@@ -108,7 +108,7 @@ Simulated across **25,000 mirror matches** (4× `EndgameHoarder`) using a stream
 | **Round 1 (Pure First-Mover)** | **27.73%** | 25.19% | 23.92% | 23.17% |
 | **Deck Cliff (Final Refill)** | **30.19%** *(4.83 cards)* | **29.02%** *(4.65)* | 22.40% *(4.40)* | **18.40%** *(4.11)* |
 
-*Visuals:* `outputs/phase3/card_equity_heatmap.png`, `pair2_vs_ace_by_phase.png`, `seat_position_curve.png`
+*Visuals:* [`outputs/phase3/card_equity_heatmap.png`](outputs/phase3/card_equity_heatmap.png), `pair2_vs_ace_by_phase.png`, `seat_position_curve.png`
 
 ---
 
