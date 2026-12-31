@@ -1,0 +1,1 @@
+"""Agent interface and base class for game agents"""

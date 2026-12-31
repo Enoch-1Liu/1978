@@ -1,0 +1,1 @@
+"""hand_size, jokers, fake_turn, and other game rule configurations"""
