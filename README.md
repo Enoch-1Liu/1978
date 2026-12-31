@@ -2,7 +2,7 @@
 
 How much can you learn from a simple card game? Can you find optimal strategies, and how much do house-rules impact strategies? This project studies **1978**, a president-style shedding card game featuring a non-standard rank hierarchy, draw-order dynamics, and a multi-game loser-to-winner card-trading economy.
 
-Check out the results ['here'](##Results)
+Check out the results [here](#Results)
 ## Overview
 
 **1978** is played with a standard 54-card deck (52 cards + Black & White Joker + Colored Joker) where the card hierarchy is reordered so that `1` (Ace), `9`, `7`, and `8` sit at the very top:
