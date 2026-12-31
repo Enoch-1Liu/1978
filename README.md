@@ -22,8 +22,8 @@ This repository investigates **1978** across four experiments:
 
 1. **Card-Strength & Positional Equity:** Quantifying the marginal win-probability (equity) of every rank and combination (e.g., *Pair of 2s* vs. *Single Ace*) across Early, Mid, and Endgame phases, alongside seat-position advantage relative to the round winner. Done with Monte Carlo and Ridge OLS (ridge regression) on 25,000 simulated games.
 2. **Multi-Game Markov Tax Economy:** Modeling player ranks across consecutive games as a Markov chain to estimate the transition matrix $P_{ij}$, hierarchy "stickiness" ($\lambda_2$), and the exact dampening effect of the **fake turn** rule on losing streaks. Simulated using 60,000 games, eigenvalues, Mean First-Passage Time (MFPT), and fake-turn toggling.
-3. **Bot Arena & Optimal Strategy:** Benchmarking rule-based heuristic agents (`Random`, `Greedy`, `ComboPreserver`, `EndgameHoarder`, `CardCounter`) via round-robin Elo tournaments, and training a **MaskablePPO** reinforcement learning agent to discover optimal pass/play policies.
-Bots in Bot Arena:
+3. **Bot Arena & Optimal Strategy:** Benchmarking rule-based heuristic agents (`Random`, `Greedy`, `ComboPreserver`, `EndgameHoarder`, `CardCounter`) via round-robin Elo tournaments, and training a **MaskablePPO** reinforcement learning agent to discover optimal pass/play policies. \
+**Bots in Bot Arena:**
 - **RandomBot:** Picks uniformly at random from legal moves.
 - **GreedyBot:** Always plays the lowest valid move, and never skips a turn if it can cover.
 - **ComboPreserver:** Keeps any pairs/triplets/quads and avoids splitting them unless forced or near endgame.
