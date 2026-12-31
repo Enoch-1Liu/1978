@@ -25,7 +25,7 @@ This repository investigates **1978** across four quantitative dimensions:
 ## Repository Structure
 
 ```text
-1978-quant-project/
+1978/
 ├── README.md                 # Project overview and setup
 ├── RULES.md                  # Formalized ruleset and engine edge-case spec
 ├── PROJECT_OUTLINE.md        # Internal roadmap, architecture, and milestones
@@ -38,10 +38,10 @@ This repository investigates **1978** across four quantitative dimensions:
 │   ├── heuristics.py         # Rule-based strategy bots
 │   └── rl_agent.py           # Gymnasium wrapper & MaskablePPO training
 ├── analysis/
-│   ├── 01_card_equity.ipynb  # Card power values & positional equity
-│   ├── 02_bot_arena.ipynb    # Elo ratings & strategy comparisons
-│   ├── 03_markov_tax.ipynb   # Transition matrices & fake-turn ablation
-│   └── 04_rule_sweep.ipynb   # Balance metrics & skill-vs-luck analysis
+│   ├── card_equity.ipynb  # Card power values & positional equity
+│   ├── bot_arena.ipynb    # Elo ratings & strategy comparisons
+│   ├── markov_tax.ipynb   # Transition matrices & fake-turn ablation
+│   └── rule_sweep.ipynb   # Balance metrics & skill-vs-luck analysis
 └── tests/
     └── test_engine.py        # Unit tests for rules and edge cases
 ```
