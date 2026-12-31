@@ -164,3 +164,20 @@ If you also want to see how your trained 1650-Elo `MaskablePPO` generalizes zero
 
 ```bash
 python -m analysis.rule_sweep --skill-games 1000 --fairness-games 1000 --matches 60 --match-len 30 --ppo-model outputs/phase5/maskable_ppo_1978.zip
+```
+
+### Zero-Shot Generalization: MaskablePPO Across Unseen 4P Rule Variants
+
+Trained exclusively on standard 4-player (`Hand=5`) rules, `MaskablePPO` transfers surprisingly well zero-shot across unseen rule tweaks—even **outperforming `EndgameHoarder` by +0.039 Skill Index on `Hand Size = 3`** (`0.632` vs. `0.593`), where the heuristic's rigid Joker+ hoarding threshold becomes too restrictive.
+
+| 4P Variant | Hoarder SkillIdx | PPO SkillIdx (Zero-Shot) | Δ (PPO − Hoarder) |
+| :--- | :---: | :---: | :---: |
+| Standard (4P, Hand=5) | 0.740 | 0.725 | -0.015 |
+| `Hand Size = 3` | 0.593 | **0.632** | **+0.039** |
+| `Hand Size = 7` | 0.751 | 0.699 | -0.052 |
+| `No Jokers (52-card)` | 0.719 | 0.683 | -0.036 |
+| `Forced Cover (Deck > 0)` | 0.593 | 0.568 | -0.025 |
+| `Pass Locks Out Round` | 0.767 | **0.760** | -0.007 |
+| `Reverse Draw Order` | 0.768 | 0.717 | -0.051 |
+| `Fake Turn OFF` | 0.740 | **0.735** | -0.005 |
+| `Trading OFF` | 0.747 | **0.731** | -0.016 |
