@@ -57,6 +57,7 @@ python -m engine.benchmark --games 10000 --players 4 --seed 42
 ```
 
 # Results
+### Terms:
 - `pp`: Percentage Points, total difference between two percentages.
 - `d`: Seat Position/Distance, `d=0` is the person who won the previous round, `d=1` is the next player in order. For example, in **1978**, leading Round 1 gives a win rate of `27.73%`, a **+4.56pp** edge compared to seat 3 (`23.16%`).
 - `P(i -> j)`: Transition Probability, the chance a player finishing rank `i` finishes rank `j` the next game. In a completely fair game, every cell is 25% (`P(1 -> 1)` = `P(1 -> 2)` = `P(1 -> 3)` ... = 0.25)
@@ -67,6 +68,7 @@ python -m engine.benchmark --games 10000 --players 4 --seed 42
 - `Elo`: Relative Skill Rating, chess style with a starting rating of 1500. A +100 Elo gap translates to being ahead of the opponent roughly 64% of the time in 1-on-1 comparison (or roughly ~57-60% in a 4-player table).
 - `Δ`: Change vs. Baseline, measuring change in `Skill Index`. A $\Delta$ of `-0.158` means a certain rule change lowered the `Skill Index` by `0.158` compared to standard rules.
 
+### Experiment Results:
 1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 percentage points (pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
 
 2. **The Deck Cliff & Seating Bias (+11.8 pp swing):** On the exact round the draw pile empties, the round winner (`d=0`, 30.19% win rate) and the seat immediately clockwise (`d=1`, 29.02% win rate) heavily outperform the last seat to draw (`d=3`, 18.40% win rate, short-drawn to 4.11 cards). Even on Round 1 with equal 5-card hands, leading first grants a **+4.56 pp** pure first-mover edge.
