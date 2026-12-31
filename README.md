@@ -29,6 +29,7 @@ This repository investigates **1978** across four experiments:
 - **GreedyBot:** Always plays the lowest valid move, and never skips a turn if it can cover.
 - **ComboPreserver:** Keeps any pairs/triplets/quads and avoids splitting them unless forced or near endgame.
 - **EndgameHoarder:** Hoards high cards and sheds cheap cards to stay lean.
+- **MaskablePPO:** Reinforcement learning agent trained on previous data from the bot arena.
 
 4. **Game Balance & Rule-Tweaking:** Conducting sensitivity sweeps over starting hand size, Joker inclusion, draw order, and player count to measure game length variance and the **skill-vs-luck ratio**.
 
@@ -55,12 +56,28 @@ pytest tests/
 python -m engine.benchmark --games 10000 --players 4 --seed 42
 ```
 
-## Results
+# Results
+- `pp`: Percentage Points, total difference between two percentages.
+- `d`: Seat Position/Distance, `d=0` is the person who won the previous round, `d=1` is the next player in order. For example, in **1978**, leading Round 1 gives a win rate of `27.73%`, a **+4.56pp** edge compared to seat 3 (`23.16%`).
+- `P(i -> j)`: Transition Probability, the chance a player finishing rank `i` finishes rank `j` the next game. In a completely fair game, every cell is 25% (`P(1 -> 1)` = `P(1 -> 2)` = `P(1 -> 3)` ... = 0.25)
+- `|λ₂|`: Second Largest Eigenvalue, Hierarchy Stickiness (snowballing), from `0` to `1`. `0.00` means every game is independent, `1.00` means the winner wins forever and the loser can never escape. Standard **1978** sits at `0.214`, a moderate but noticeable snowballing.
+- `MFPT(n -> k)`: Mean First Passage Time, the average number of games it takes the `n`th place player to reach `k`th place, `k < n`. In a fair 4 player game, it takes **4.00** games, but with the card tax, it takes **5.08** games.
+- `Skill Index`: Normalized Skill Ceiling, scales a strong bot's win rate `W` against `N-1` RandomBots on a `0` to `1` scale: `(W - 1/N) / (1 - 1/N)`. `0.00` indicates pure luck, `1.00` indicates pure deterministic skill. Standard **1978** sits at `0.742`.
+- `CV`: Coefficient of Variation, standard deviation divided by mean `$\sigma / \mu$` or game length. A low `CV` shows tightly placed game results. Standard **1978** almost always finishes within `$\pm 7.5%$` of 105 turns with a `CV` of `0.075`.
+- `Elo`: Relative Skill Rating, chess style with a starting rating of 1500. A +100 Elo gap translates to being ahead of the opponent roughly 64% of the time in 1-on-1 comparison (or roughly ~57-60% in a 4-player table).
+- `$\Delta$`: Change vs. Baseline, measuring change in `Skill Index`. A `$\Delta$` of `-0.158` means a certain rule change lowered the `Skill Index` by `0.158` compared to standard rules.
 
-1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
+1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 percentage points (pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
+
 2. **The Deck Cliff & Seating Bias (+11.8 pp swing):** On the exact round the draw pile empties, the round winner (`d=0`, 30.19% win rate) and the seat immediately clockwise (`d=1`, 29.02% win rate) heavily outperform the last seat to draw (`d=3`, 18.40% win rate, short-drawn to 4.11 cards). Even on Round 1 with equal 5-card hands, leading first grants a **+4.56 pp** pure first-mover edge.
+
+
 3. **75% of the Snowball Is Card Tax, 25% Is Lead Advantage:** Under standard rules, the previous winner repeats **37.36%** of the time (+12.36 pp over 25% parity) with Markov stickiness **`|λ₂| = 0.214`** (vs. `0.043` with trading disabled). Enabling the **Fake Turn** triggers in **27.5%** of games, cutting average tax from `1.92` to `1.61` cards and lowering repeat-loser risk by **1.93 pp**.
+
+
 4. **MaskablePPO Independently Discovers the Exact Mathematical Cutoff (+100 Elo):** Trained via curriculum + self-play for 200,000 steps, `MaskablePPO` hits **1650.0 Elo** (**45.9%** mixed Arena win rate, **50.2%** vs. 3× `EndgameHoarder`). Policy inspection reveals a razor-sharp step function: it plays `BW_JOKER` through `7` aggressively while the deck is alive (0–6% pass rate) and hoards exclusively **`9` (89.3% pass)** and **`A` (98.4% pass)**—matching Pillar 1's exact break-even line.
+
+
 5. **Standard 4-Player (`Hand=5`) Is on the Pareto Frontier:** `Hand=5` captures **98%** of `Hand=7`'s skill ceiling (`0.742` vs. `0.755`) with **42% less** hierarchy stickiness (`0.207` vs. `0.357`). Removing voluntary passing (`Forced Cover`) is the single largest skill killer (**-0.158** Skill Index), whereas **`Pass Locks Out Round`** is the strictest design upgrade (**+0.025** Skill Index, **-9.4** turns/game, zero stickiness penalty).
 
 ---
