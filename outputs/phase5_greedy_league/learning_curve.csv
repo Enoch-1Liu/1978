@@ -1,0 +1,10 @@
+timesteps,stage,win_rate,loss_rate,avg_rank
+0,init,0.002,0.858,3.836
+25000,heuristics,0.21,0.286,2.608
+50000,heuristics,0.242,0.144,2.32
+75000,heuristics,0.364,0.132,2.092
+100000,heuristics,0.44,0.126,1.984
+125000,selfplay_league,0.368,0.14,2.096
+150000,selfplay_league,0.466,0.102,1.91
+175000,selfplay_league,0.5,0.154,1.932
+200000,selfplay_league,0.532,0.106,1.838
