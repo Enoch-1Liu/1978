@@ -6,7 +6,7 @@ A simulation, statistical analysis, and reinforcement learning framework for **1
 
 **1978** is played with a standard 54-card deck (52 cards + Black & White Joker + Colored Joker) where the card hierarchy is reordered so that `1` (Ace), `9`, `7`, and `8` sit at the very top:
 
-$$\text{2} < \text{3} < \text{4} < \text{5} < \text{6} < \text{10} < \text{J} < \text{Q} < \text{K} < \text{B\&W Joker} < \text{Colored Joker} < \text{8} < \text{7} < \text{9} < \text{A}$$
+$$\text{2} < \text{3} < \text{4} < \text{5} < \text{6} < \text{10} < \text{J} < \text{Q} < \text{K} < \text{B \& W Joker} < \text{Colored Joker} < \text{8} < \text{7} < \text{9} < \text{A}$$
 
 While the core loop revolves around shedding cards via singles, pairs, triplets, and quadruplets, the game's most distinctive quantitative features are:
 1. **Dynamic Refill & Positional Advantage:** Players refill to 5 cards at the end of each round starting with the round winner and proceeding in turn order, creating asymmetric information and hand-size advantages as the deck approaches exhaustion.
