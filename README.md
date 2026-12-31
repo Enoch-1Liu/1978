@@ -63,9 +63,9 @@ python -m engine.benchmark --games 10000 --players 4 --seed 42
 - `|λ₂|`: Second Largest Eigenvalue, Hierarchy Stickiness (snowballing), from `0` to `1`. `0.00` means every game is independent, `1.00` means the winner wins forever and the loser can never escape. Standard **1978** sits at `0.214`, a moderate but noticeable snowballing.
 - `MFPT(n -> k)`: Mean First Passage Time, the average number of games it takes the `n`th place player to reach `k`th place, `k < n`. In a fair 4 player game, it takes **4.00** games, but with the card tax, it takes **5.08** games.
 - `Skill Index`: Normalized Skill Ceiling, scales a strong bot's win rate `W` against `N-1` RandomBots on a `0` to `1` scale: `(W - 1/N) / (1 - 1/N)`. `0.00` indicates pure luck, `1.00` indicates pure deterministic skill. Standard **1978** sits at `0.742`.
-- `CV`: Coefficient of Variation, standard deviation divided by mean `$\sigma / \mu$` or game length. A low `CV` shows tightly placed game results. Standard **1978** almost always finishes within `$\pm 7.5%$` of 105 turns with a `CV` of `0.075`.
+- `CV`: Coefficient of Variation, standard deviation divided by mean $\sigma / \mu$ or game length. A low `CV` shows tightly placed game results. Standard **1978** almost always finishes within $\pm 7.5%$ of 105 turns with a `CV` of `0.075`.
 - `Elo`: Relative Skill Rating, chess style with a starting rating of 1500. A +100 Elo gap translates to being ahead of the opponent roughly 64% of the time in 1-on-1 comparison (or roughly ~57-60% in a 4-player table).
-- `$\Delta$`: Change vs. Baseline, measuring change in `Skill Index`. A `$\Delta$` of `-0.158` means a certain rule change lowered the `Skill Index` by `0.158` compared to standard rules.
+- `Δ`: Change vs. Baseline, measuring change in `Skill Index`. A $\Delta$ of `-0.158` means a certain rule change lowered the `Skill Index` by `0.158` compared to standard rules.
 
 1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 percentage points (pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
 
