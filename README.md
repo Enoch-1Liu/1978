@@ -68,7 +68,7 @@ python -m engine.benchmark --games 10000 --players 4 --seed 42
 - `Elo`: Relative Skill Rating, chess style with a starting rating of 1500. A +100 Elo gap translates to being ahead of the opponent roughly 64% of the time in 1-on-1 comparison (or roughly ~57-60% in a 4-player table).
 - `Δ`: Change vs. Baseline, measuring change in `Skill Index`. A $\Delta$ of `-0.158` means a certain rule change lowered the `Skill Index` by `0.158` compared to standard rules.
 
-### Experiment Results:
+### Experiment Results Summary:
 1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 percentage points (pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
 
 2. **The Deck Cliff & Seating Bias (+11.8 pp swing):** On the exact round the draw pile empties, the round winner (`d=0`, 30.19% win rate) and the seat immediately clockwise (`d=1`, 29.02% win rate) heavily outperform the last seat to draw (`d=3`, 18.40% win rate, short-drawn to 4.11 cards). Even on Round 1 with equal 5-card hands, leading first grants a **+4.56 pp** pure first-mover edge.
@@ -83,7 +83,7 @@ python -m engine.benchmark --games 10000 --players 4 --seed 42
 5. **Standard 4-Player (`Hand=5`) Is on the Pareto Frontier:** `Hand=5` captures **98%** of `Hand=7`'s skill ceiling (`0.742` vs. `0.755`) with **42% less** hierarchy stickiness (`0.207` vs. `0.357`). Removing voluntary passing (`Forced Cover`) is the single largest skill killer (**-0.158** Skill Index), whereas **`Pass Locks Out Round`** is the strictest design upgrade (**+0.025** Skill Index, **-9.4** turns/game, zero stickiness penalty).
 
 ---
-
+# Data
 ## Experiment 1: Card Power & Positional Equity (`outputs/phase3/`)
 
 Simulated across **25,000 mirror matches** (4× `EndgameHoarder`) using a streaming Ridge-OLS estimator controlling for hand size and seat distance.
@@ -208,3 +208,25 @@ Trained exclusively on standard 4-player (`Hand=5`) rules, `MaskablePPO` transfe
 | `Reverse Draw Order` | 0.768 | 0.717 | -0.051 |
 | `Fake Turn OFF` | 0.740 | **0.735** | -0.005 |
 | `Trading OFF` | 0.747 | **0.731** | -0.016 |
+
+## Summary
+So what is the optimal strategy to playing this game?
+1. **Hoarding High Cards Is Great:** having a single Ace during the endgame is +32.60pp above fair winning percentages. Furthermore, a single 9 is the last viable card (+4.10pp) -- since everyone will hoard good cards, anything below, even pairs or triplets, are liabilities (`Trip_7` has `-2.56pp`, `Pair_7` has `-4.43pp`!). Spend all those Jokers, 8s, and 7s to win rounds and cycle for those Aces and 9s. 
+2. **Try to win rounds, or at least don't be before the person who wins the round:** after each round, hand refill starting from the round winner and go in the decided order (e.g., clockwise) instead of in order of highest card after the winner. As such, `d=3` gets short drawn (`4.11` average cards vs `4.83` for `d=0`). You might think that having less cards is better, especially for the endgame -- but it isn't! `d=3`'s win rate drops `11.8pp` below the leader, since missing that last draw denies their chance at Aces or 9s, which are vital for the endgame. Funnily enough, `d=1` gets to enjoy a 29.02% win rate (`+4.02pp`), even if they didn't win the round.
+3. **Winners keep winning, and losers should lose hard:** with the tax system, `P(1 -> 1) = 37.36%` (`+12.36pp`). In other words, the winner keeps winning. Breaking it down:
+- `+3.13pp` comes from leading round 1.
+- `+9.23pp` comes from the card tax.
+Interestingly enough, losers winning *too* hard hurts the chances of the winner in the next round. The optimal scenario is `k = 2` card swaps for the winner, whereas `k = 5` is the optimal scenario for the loser.
+- At `k = 2`, there is a `40.90%` repeat-win chance and `39.36%` repeat-loss chance.
+- At `k = 5`, there is a `30.67%` repeat-win chance and `26.00%` repeat-loss chance.
+4. **Ditch Low Pairs:** like in **1.**, low pairs actually hurt you in the endgame. `Pair_2` provides a `-10.48pp` in the endgame, and `Trip_2` gives a `-7.97pp`. Low combos can't cover anything in the endgame, becoming dead weight while filling up valuable positions in your hand for higher, round-winning cards.
+5. **Protect combos mid-game, split them in the endgame:** avoid breaking up combos in the mid game to cover singles, but don't hesitate to split them up in the endgame. Optimal play passes on splitting 87.7% of the time during the midgame, but drops to 10.5% in the endgame. Don't get attached to those pairs and triplets!
+6. **Fight for the final refill:** Winning the round right before the deck empties gives you the first refill, and a 30.19% win rate at `d = 0` entering the endgame, while `d = 3` drops to an 18.40% win rate. Don't be worried about the person with less cards entering the endgame, and don't try to take advantage of being short-drawn.
+7. **Control the endgame:** being down to two distinct ranks allows you to exit the game by force. Do some card counting and make sure no one can cover your turn, allowing you to force win a round and exit on the second round of the endgame.
+8. **Fake Turn might not always be good:** as shown in **3.**, the optimal card tax is `k = 5` and worst `k = 2` for losers, so accept and decline the fake turn strategically.
+9. **Return lowest singletons:** as the previous winner, give the loser your lowest singletons, preserving any pairs.
+
+**Forced Cover Rules**
+1. **Flush out opponents with higher starting cards:** players like starting low to increase their odds of covering multiple times in a round. In forced cover, lead with higher cards (`Q`, `K`, etc.) forces out higher cards from opponents, which could help you preserve higher cards.
+2. **Keep a shield:** hold a mid tier singleton (`J`, `Q`, `K`, etc.) to absorb forced single covers so you aren't forced to split high pairs or use high cards.
+3. **Slam vs creep deliberately:** play a bomb early to kill a round and deny opponents cheap dumps, or creep up one rank at a time to bleed high cards out of the table before the endgame.
