@@ -108,7 +108,7 @@ Simulated across **25,000 mirror matches** (4× `EndgameHoarder`) using a stream
 | **Round 1 (Pure First-Mover)** | **27.73%** | 25.19% | 23.92% | 23.17% |
 | **Deck Cliff (Final Refill)** | **30.19%** *(4.83 cards)* | **29.02%** *(4.65)* | 22.40% *(4.40)* | **18.40%** *(4.11)* |
 
-*Visuals:* [`outputs/phase3/card_equity_heatmap.png`](outputs/phase3/card_equity_heatmap.png), `pair2_vs_ace_by_phase.png`, `seat_position_curve.png`
+*Visuals:* [`outputs/phase3/card_equity_heatmap.png`](outputs/phase3/card_equity_heatmap.png), [`pair2_vs_ace_by_phase.png`](pair2_vs_ace_by_phase.png), [`seat_position_curve.png`](seat_position_curve.png)
 
 ---
 
@@ -124,7 +124,7 @@ Simulated across **60,000 games** (400 matches × 50 consecutive games × 3 regi
 
 * **Inverted-U Tax Dose-Response:** Repeat-winner probability peaks at a 2-card tax (`40.90%`, `P(4→4) = 39.36%`) and recedes at extreme 4–5 card taxes (`30.67%` at tax=5), where surrendering an entire hand creates high-variance reshuffles.
 
-*Visuals:* `outputs/phase4/markov_transition_heatmaps.png`, `tax_distribution_and_snowball.png`, `streak_survival_curves.png`
+*Visuals:* [`outputs/phase4/markov_transition_heatmaps.png`](outputs/phase4/markov_transition_heatmaps.png), [`tax_distribution_and_snowball.png`](tax_distribution_and_snowball.png), [`streak_survival_curves.png`](streak_survival_curves.png)
 
 ---
 
@@ -143,7 +143,7 @@ Simulated across **60,000 games** (400 matches × 50 consecutive games × 3 regi
 
 * **Learned Policy Discipline:** In mid-game (`deck > 0`), `MaskablePPO` refuses to split pairs/trips **87.7%** of the time, dropping to **10.5%** once shedding begins (`deck = 0`).
 
-*Visuals:* `outputs/phase5/ppo_learning_curve.png`, `ppo_pass_policy_by_rank.png`
+*Visuals:* [`outputs/phase5/ppo_learning_curve.png`](outputs/phase5/ppo_learning_curve.png), [`ppo_pass_policy_by_rank.png`](ppo_pass_policy_by_rank.png)
 
 ---
 
@@ -166,7 +166,7 @@ Normalized **Skill Index** $= \frac{W - 1/N}{1 - 1/N} \in [0, 1]$ measuring 1 `E
 | **5 Players** | 0.604 | — | 0.242 | 32.2% | 114.0 | 6.54 |
 | **6 Players** | **0.533** | — | **0.258** | 30.5% | 123.2 | **8.12** |
 
-*Visuals:* `outputs/phase6/skill_vs_stickiness_map.png`, `rule_tweak_deltas.png`, `player_count_scaling.png`
+*Visuals:* [`outputs/phase6/skill_vs_stickiness_map.png`](outputs/phase6/skill_vs_stickiness_map.png), [`rule_tweak_deltas.png`](rule_tweak_deltas.png), [`player_count_scaling.png`](player_count_scaling.png)
 
 ## Reproduce the results!
 Bash\
