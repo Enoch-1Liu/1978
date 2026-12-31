@@ -1,50 +1,29 @@
 # Solving 1978: A Quantitative Study of Card Equity, Markov Tax Economies, and Strategic Play
 
-A simulation, statistical analysis, and reinforcement learning framework for **1978**, a shedding-type card game featuring a non-standard rank hierarchy, draw-order dynamics, and a multi-game loser-to-winner card-trading economy.
+How much can you learn from a simple card game? Can you find optimal strategies, and how much do house-rules impact strategies? This project studies **1978**, a president-style shedding card game featuring a non-standard rank hierarchy, draw-order dynamics, and a multi-game loser-to-winner card-trading economy.
 
+Check out the results ['here'](##Results)
 ## Overview
 
 **1978** is played with a standard 54-card deck (52 cards + Black & White Joker + Colored Joker) where the card hierarchy is reordered so that `1` (Ace), `9`, `7`, and `8` sit at the very top:
 
 $$\text{2} < \text{3} < \text{4} < \text{5} < \text{6} < \text{10} < \text{J} < \text{Q} < \text{K} < \text{B/W Joker} < \text{Colored Joker} < \text{8} < \text{7} < \text{9} < \text{A}$$
 
+See [`RULES.md`](RULES.md) for the complete rules outline.
+
 While the core loop revolves around shedding cards via singles, pairs, triplets, and quadruplets, the game's most distinctive quantitative features are:
 1. **Dynamic Refill & Positional Advantage:** Players refill to 5 cards at the end of each round starting with the round winner and proceeding in turn order, creating asymmetric information and hand-size advantages as the deck approaches exhaustion.
 2. **The Multi-Game Tax Economy:** The overall loser must trade their best cards to the overall winner at the start of the next game.
 3. **The "Fake Turn" Dampener:** On the final turn, if the loser can cover the second-to-last player's exit play, they may dump cards to reduce their tax burden.
 
-## Research Pillars
+## Research & Experimentation
 
-This repository investigates **1978** across four quantitative dimensions:
+This repository investigates **1978** across four experiments:
 
-1. **Card-Strength & Power Value Modeling:** Quantifying the marginal win-probability (equity) of every rank and combination (e.g., *Pair of 2s* vs. *Single Ace*) across Early, Mid, and Endgame phases, alongside seat-position advantage relative to the round winner.
-2. **Multi-Game Markov Dynamics:** Modeling player ranks across consecutive games as a Markov chain to estimate the transition matrix $P_{ij}$, hierarchy "stickiness" ($\lambda_2$), and the exact dampening effect of the **fake turn** rule on losing streaks.
+1. **Card-Strength & Positional Equity:** Quantifying the marginal win-probability (equity) of every rank and combination (e.g., *Pair of 2s* vs. *Single Ace*) across Early, Mid, and Endgame phases, alongside seat-position advantage relative to the round winner. Done with Monte Carlo and Ridge OLS (ridge regression) on 25,000 simulated games.
+2. **Multi-Game Markov Tax Economy:** Modeling player ranks across consecutive games as a Markov chain to estimate the transition matrix $P_{ij}$, hierarchy "stickiness" ($\lambda_2$), and the exact dampening effect of the **fake turn** rule on losing streaks. Simulated using 60,000 games, eigenvalues, Mean First-Passage Time (MFPT), and fake-turn toggling.
 3. **Bot Arena & Optimal Strategy:** Benchmarking rule-based heuristic agents (`Random`, `Greedy`, `ComboPreserver`, `EndgameHoarder`, `CardCounter`) via round-robin Elo tournaments, and training a **MaskablePPO** reinforcement learning agent to discover optimal pass/play policies.
 4. **Game Balance & Rule-Tweaking:** Conducting sensitivity sweeps over starting hand size, Joker inclusion, draw order, and player count to measure game length variance and the **skill-vs-luck ratio**.
-
-## Repository Structure
-
-```text
-1978/
-├── README.md                 # Project overview and setup
-├── RULES.md                  # Formalized ruleset and engine edge-case spec
-├── PROJECT_OUTLINE.md        # Internal roadmap, architecture, and milestones
-├── engine/
-│   ├── game.py               # Headless state machine, deck, rounds, trading
-│   ├── rules_config.py       # Configurable rule toggles for experiments
-│   └── logger.py             # Event logging to Parquet/CSV
-├── agents/
-│   ├── base.py               # Abstract Agent interface
-│   ├── heuristics.py         # Rule-based strategy bots
-│   └── rl_agent.py           # Gymnasium wrapper & MaskablePPO training
-├── analysis/
-│   ├── card_equity.ipynb  # Card power values & positional equity
-│   ├── bot_arena.ipynb    # Elo ratings & strategy comparisons
-│   ├── markov_tax.ipynb   # Transition matrices & fake-turn ablation
-│   └── rule_sweep.ipynb   # Balance metrics & skill-vs-luck analysis
-└── tests/
-    └── test_engine.py        # Unit tests for rules and edge cases
-```
 
 ## Getting Started
 
@@ -68,33 +47,7 @@ pytest tests/
 python -m engine.benchmark --games 10000 --players 4 --seed 42
 ```
 
-# Part 2
-
-# Solving 1978: A Quantitative Study of Card Equity, Markov Tax Economies, and RL Strategy
-
-A full-stack quantitative analysis of **1978**, a shedding-type card game featuring a non-standard 15-tier rank hierarchy, clockwise refill draws, a loser-to-winner card-tax economy, and a "fake turn" tax-reduction mechanic.
-
-Using a custom headless Python simulation engine (**5,144 games/sec**), this project investigates four pillars:
-1. **Card Power & Positional Equity** (Monte Carlo + Streaming Ridge-OLS across 25,000 games)
-2. **Multi-Game Markov Tax Economy** (60,000 consecutive match games, eigenvalues, MFPT, and Fake-Turn ablation)
-3. **Optimal Strategy & Bot Arena** (5 heuristic archetypes + a **MaskablePPO** self-play RL agent)
-4. **Game Balance & Rule-Tweaking Sensitivity** (12-variant controlled sweep & player-count scaling)
-
----
-
-## Game Rules Summary
-
-* **Deck & 15-Tier Hierarchy (Weakest → Strongest):**
-  `2 < 3 < 4 < 5 < 6 < 10 < J < Q < K < BW_JOKER < C_JOKER < 8 < 7 < 9 < A` (54 cards)
-* **Core Loop:** Players start with 5 cards and play singles, pairs, triplets, or quadruplets of matching rank. Covering requires strictly higher rank and identical multiplicity; players may pass voluntarily.
-* **Clockwise Refill:** When a round ends, players refill up to 5 cards in seating order starting from the round winner until the draw pile is exhausted.
-* **Shedding, Fake Turn & Card Tax:** Once the deck hits 0, players shed cards until one loser remains. If the loser can cover the 2nd-to-last player's final play, they take one **"fake turn"** to dump cards and reduce their remaining hand. Before the next game, the loser surrenders their highest-ranked cards equal to their remaining hand size to the winner, who returns an equal number of cards of their choice.
-
-See [`RULES.md`](RULES.md) for the complete edge-case specification.
-
----
-
-## Executive Summary of Findings
+## Results
 
 1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
 2. **The Deck Cliff & Seating Bias (+11.8 pp swing):** On the exact round the draw pile empties, the round winner (`d=0`, 30.19% win rate) and the seat immediately clockwise (`d=1`, 29.02% win rate) heavily outperform the last seat to draw (`d=3`, 18.40% win rate, short-drawn to 4.11 cards). Even on Round 1 with equal 5-card hands, leading first grants a **+4.56 pp** pure first-mover edge.
@@ -104,7 +57,7 @@ See [`RULES.md`](RULES.md) for the complete edge-case specification.
 
 ---
 
-## Pillar 1: Card Power & Positional Equity (`outputs/phase3/`)
+## Experiment 1: Card Power & Positional Equity (`outputs/phase3/`)
 
 Simulated across **25,000 mirror matches** (4× `EndgameHoarder`) using a streaming Ridge-OLS estimator controlling for hand size and seat distance.
 
@@ -130,7 +83,7 @@ Simulated across **25,000 mirror matches** (4× `EndgameHoarder`) using a stream
 
 ---
 
-## Pillar 2: Multi-Game Markov Tax Economy (`outputs/phase4/`)
+## Experiment 2: Multi-Game Markov Tax Economy (`outputs/phase4/`)
 
 Simulated across **60,000 games** (400 matches × 50 consecutive games × 3 regimes) under matched seeds.
 
@@ -146,7 +99,7 @@ Simulated across **60,000 games** (400 matches × 50 consecutive games × 3 regi
 
 ---
 
-## Pillar 3: Bot Arena & MaskablePPO RL Agent (`outputs/phase5/`)
+## Experiment 3: Bot Arena & MaskablePPO RL Agent (`outputs/phase5/`)
 
 4,000-game randomized-seating Arena benchmark comparing five heuristic archetypes against a 200k-step `MaskablePPO` agent (62-dim observation space, exact 55-action legal-move masking, curriculum → self-play league).
 
@@ -165,7 +118,7 @@ Simulated across **60,000 games** (400 matches × 50 consecutive games × 3 regi
 
 ---
 
-## Pillar 4: Rule-Tweaking & Skill-vs-Luck Sweep (`outputs/phase6/`)
+## Experiment 4: Rule-Tweaking & Skill-vs-Luck Sweep (`outputs/phase6/`)
 
 Normalized **Skill Index** $= \frac{W - 1/N}{1 - 1/N} \in [0, 1]$ measuring 1 `EndgameHoarder` vs. $N-1$ `RandomBot`s.
 
@@ -186,25 +139,28 @@ Normalized **Skill Index** $= \frac{W - 1/N}{1 - 1/N} \in [0, 1]$ measuring 1 `E
 
 *Visuals:* `outputs/phase6/skill_vs_stickiness_map.png`, `rule_tweak_deltas.png`, `player_count_scaling.png`
 
----
+## Reproduce the results!
+Bash\
+Dependencies:
+`pip install numpy pandas matplotlib pytest gymnasium stable-baselines3 sb3-contrib torch`
 
-## Repository Structure & Quickstart
+Full test suite:
+`python -m pytest -s`
 
-```text
-1978-quant-project/
-├── RULES.md                    # Formalized rules & edge-case spec
-├── engine/
-│   ├── rules_config.py         # 15-tier hierarchy & experiment toggles
-│   └── game.py                 # 5,100+ games/sec headless state machine
-├── agents/
-│   ├── base.py                 # BaseAgent interface
-│   ├── heuristics.py           # Random, Greedy, ComboPreserver, EndgameHoarder, CardCounter
-│   ├── arena.py                # Randomized-seating Elo tournament runner
-│   ├── rl_env.py               # Gymnasium env with exact 55-action legal masking
-│   └── rl_agent.py             # MaskablePPO training, Arena eval & policy inspection
-├── analysis/
-│   ├── card_equity.py          # Pillar 1: Streaming Ridge-OLS card & seat equity
-│   ├── markov_tax.py           # Pillar 2: Markov transition matrices & Fake-Turn ablation
-│   └── rule_sweep.py           # Pillar 4: 12-variant rule & player-count sweep
-├── tests/                      # Full pytest suite (Phases 1–6)
-└── outputs/                    # Reproducible CSVs, PNG charts & trained PPO weights
+Experiment 1 (Card Power & Positional Equity)
+`python -m analysis.card_equity --games 25000` 
+
+Experiment 2 (Multiple Game Markov Tax Economy)
+`python -m analysis-markov_tax.py --matches 400 --match=len 50`
+
+Experiment 3 (Bot Arena, and training MaskablePPO to win everytime)
+`python -m agents.rl_agent --timesteps 200000 --eval-interval 25000 --eval-games 500 --arena-games 4000`
+
+Experiment 4 (Rule Tweaking, Skill vs Luck)
+`python -m analysis.rule_sweep.py --skill-games 2000 --fairness-games 2000 --matches 120 --match-len 40`
+
+### Optional Final Experiment: MaskablePPO Zero-Shot Generalization
+If you also want to see how your trained 1650-Elo `MaskablePPO` generalizes zero-shot across the 4-player rule tweaks (especially `Forced Cover`, `Pass Locks Out Round`, and `Hand Size = 7`), run:
+
+```bash
+python -m analysis.rule_sweep --skill-games 1000 --fairness-games 1000 --matches 60 --match-len 30 --ppo-model outputs/phase5/maskable_ppo_1978.zip
