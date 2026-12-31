@@ -141,22 +141,22 @@ Normalized **Skill Index** $= \frac{W - 1/N}{1 - 1/N} \in [0, 1]$ measuring 1 `E
 
 ## Reproduce the results!
 Bash\
-Dependencies:
+Dependencies: \
 `pip install numpy pandas matplotlib pytest gymnasium stable-baselines3 sb3-contrib torch`
 
-Full test suite:
+Full test suite: \
 `python -m pytest -s`
 
-Experiment 1 (Card Power & Positional Equity)
+Experiment 1 (Card Power & Positional Equity): \
 `python -m analysis.card_equity --games 25000` 
 
-Experiment 2 (Multiple Game Markov Tax Economy)
+Experiment 2 (Multiple Game Markov Tax Economy): \
 `python -m analysis-markov_tax.py --matches 400 --match=len 50`
 
-Experiment 3 (Bot Arena, and training MaskablePPO to win everytime)
+Experiment 3 (Bot Arena, and training MaskablePPO to win everytime): \
 `python -m agents.rl_agent --timesteps 200000 --eval-interval 25000 --eval-games 500 --arena-games 4000`
 
-Experiment 4 (Rule Tweaking, Skill vs Luck)
+Experiment 4 (Rule Tweaking, Skill vs Luck): \
 `python -m analysis.rule_sweep.py --skill-games 2000 --fairness-games 2000 --matches 120 --match-len 40`
 
 ### Optional Final Experiment: MaskablePPO Zero-Shot Generalization
