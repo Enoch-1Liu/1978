@@ -169,24 +169,35 @@ Normalized **Skill Index** $= \frac{W - 1/N}{1 - 1/N} \in [0, 1]$ measuring 1 `E
 *Visuals:* [`outputs/phase6/skill_vs_stickiness_map.png`](outputs/phase6/skill_vs_stickiness_map.png), [`rule_tweak_deltas.png`](rule_tweak_deltas.png), [`player_count_scaling.png`](player_count_scaling.png)
 
 ## Reproduce the results!
-Bash\
 Dependencies: \
-`pip install numpy pandas matplotlib pytest gymnasium stable-baselines3 sb3-contrib torch`
+```bash
+pip install numpy pandas matplotlib pytest gymnasium stable-baselines3 sb3-contrib torch
+```
 
-Full test suite: \
-`python -m pytest -s`
+Full test suite:
+```bash
+python -m pytest -s
+```
 
-Experiment 1 (Card Power & Positional Equity): \
-`python -m analysis.card_equity --games 25000` 
+Experiment 1 (Card Power & Positional Equity): 
+```bash
+python -m analysis.card_equity --games 25000
+```
 
 Experiment 2 (Multiple Game Markov Tax Economy): \
-`python -m analysis-markov_tax.py --matches 400 --match=len 50`
+```bash
+python -m analysis-markov_tax.py --matches 400 --match=len 50
+```
 
 Experiment 3 (Bot Arena, and training MaskablePPO to win everytime): \
-`python -m agents.rl_agent --timesteps 200000 --eval-interval 25000 --eval-games 500 --arena-games 4000`
+```bash
+python -m agents.rl_agent --timesteps 200000 --eval-interval 25000 --eval-games 500 --arena-games 4000
+```
 
 Experiment 4 (Rule Tweaking, Skill vs Luck): \
-`python -m analysis.rule_sweep.py --skill-games 2000 --fairness-games 2000 --matches 120 --match-len 40`
+```bash
+python -m analysis.rule_sweep.py --skill-games 2000 --fairness-games 2000 --matches 120 --match-len 40
+```
 
 ### Optional Final Experiment: MaskablePPO Zero-Shot Generalization
 If you also want to see how your trained 1650-Elo `MaskablePPO` generalizes zero-shot across the 4-player rule tweaks (especially `Forced Cover`, `Pass Locks Out Round`, and `Hand Size = 7`), run:
