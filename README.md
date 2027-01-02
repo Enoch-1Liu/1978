@@ -71,7 +71,7 @@ python -m engine.benchmark --games 10000 --players 4 --seed 42
 - `Δ`: Change vs. Baseline, measuring change in `Skill Index`. A $\Delta$ of `-0.158` means a certain rule change lowered the `Skill Index` by `0.158` compared to standard rules.
 
 ### Experiment Results Summary:
-1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 percentage points (pp):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
+1. **Tempo Locks Beat Low Pairs (`Single_A` crushes `Pair_2` by +43.1 percentage points (pp)):** Controlling for hand size in the endgame, a `Single_A` adds **+32.60 pp** to game win probability while a `Pair_2` is a **-10.48 pp** liability. The endgame break-even floor is **`Single_9` (+4.10 pp)**—every card and combo ranked `7` or below carries negative marginal equity.
 
 2. **The Deck Cliff & Seating Bias (+11.8 pp swing):** On the exact round the draw pile empties, the round winner (`d=0`, 30.19% win rate) and the seat immediately clockwise (`d=1`, 29.02% win rate) heavily outperform the last seat to draw (`d=3`, 18.40% win rate, short-drawn to 4.11 cards). Even on Round 1 with equal 5-card hands, leading first grants a **+4.56 pp** pure first-mover edge.
 
